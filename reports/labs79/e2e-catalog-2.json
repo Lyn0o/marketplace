@@ -1,0 +1,125 @@
+{
+  "register": [
+    201,
+    {
+      "id": "c90cfdd4-b0d3-4285-bf44-63e313bb1258",
+      "email": "student-75e3ee@example.test",
+      "role": "user"
+    }
+  ],
+  "login": [
+    200,
+    {
+      "access_token": "eyJhbGciOiJIUzI1NiIsInR5c…[сокращено]",
+      "token_type": "bearer",
+      "expires_in": 1800
+    },
+    {
+      "sub": "c90cfdd4-b0d3-4285-bf44-63e313bb1258",
+      "role": "user",
+      "iat": 1796305285,
+      "exp": 1796307085,
+      "iss": "marketplace-auth",
+      "aud": "marketplace"
+    }
+  ],
+  "negative_login": [
+    401,
+    {
+      "detail": "Invalid credentials"
+    }
+  ],
+  "before": [
+    200,
+    {
+      "total_orders": 4539,
+      "paid_amount": 6808500.0,
+      "status_counts": {
+        "CREATED": 0,
+        "PAID": 4536,
+        "CANCELLED": 3
+      },
+      "average_order_amount": 1500.0
+    }
+  ],
+  "catalog": [
+    200,
+    {
+      "instance_id": "catalog-2",
+      "products": [
+        {
+          "id": 1,
+          "name": "Gaming Laptop",
+          "price": 1500.0
+        },
+        {
+          "id": 2,
+          "name": "Mechanical Keyboard",
+          "price": 150.0
+        }
+      ]
+    }
+  ],
+  "create": [
+    201,
+    {
+      "userId": "c90cfdd4-b0d3-4285-bf44-63e313bb1258",
+      "items": [
+        {
+          "productId": "1",
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 1500.0,
+      "orderId": "89eaff64-52a8-41db-b332-7cd904bb2fdd",
+      "createdAt": "2026-12-03T13:41:26.796007+00:00",
+      "status": "CREATED",
+      "version": 1
+    }
+  ],
+  "confirmed": [
+    200,
+    {
+      "userId": "c90cfdd4-b0d3-4285-bf44-63e313bb1258",
+      "items": [
+        {
+          "productId": "1",
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 1500.0,
+      "orderId": "89eaff64-52a8-41db-b332-7cd904bb2fdd",
+      "createdAt": "2026-12-03T13:41:26.796007Z",
+      "status": "CONFIRMED",
+      "version": 2,
+      "paidAmount": 1500.0,
+      "paymentMethod": "card"
+    }
+  ],
+  "after": [
+    200,
+    {
+      "total_orders": 4540,
+      "paid_amount": 6810000.0,
+      "status_counts": {
+        "CREATED": 0,
+        "PAID": 4537,
+        "CANCELLED": 3
+      },
+      "average_order_amount": 1500.0
+    }
+  ],
+  "notification": [
+    {
+      "event": "PaymentCompleted",
+      "orderId": "89eaff64-52a8-41db-b332-7cd904bb2fdd",
+      "channel": "email"
+    }
+  ],
+  "missing": [
+    404,
+    {
+      "detail": "Order not found"
+    }
+  ]
+}

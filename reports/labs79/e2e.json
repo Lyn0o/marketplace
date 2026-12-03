@@ -2,8 +2,8 @@
   "register": [
     201,
     {
-      "id": "b2102cda-184e-4cab-b564-ed85699126f5",
-      "email": "student-4f4712@example.test",
+      "id": "f839795f-1635-4d96-9109-3c813156a1d1",
+      "email": "student-5ce9a6@example.test",
       "role": "user"
     }
   ],
@@ -15,10 +15,10 @@
       "expires_in": 1800
     },
     {
-      "sub": "b2102cda-184e-4cab-b564-ed85699126f5",
+      "sub": "f839795f-1635-4d96-9109-3c813156a1d1",
       "role": "user",
-      "iat": 1795692519,
-      "exp": 1795694319,
+      "iat": 1796305587,
+      "exp": 1796307387,
       "iss": "marketplace-auth",
       "aud": "marketplace"
     }
@@ -32,20 +32,20 @@
   "before": [
     200,
     {
-      "total_orders": 0,
-      "paid_amount": 0,
+      "total_orders": 6954,
+      "paid_amount": 9447000.0,
       "status_counts": {
-        "CREATED": 0,
-        "PAID": 0,
-        "CANCELLED": 0
+        "CREATED": 656,
+        "PAID": 6294,
+        "CANCELLED": 4
       },
-      "average_order_amount": 0
+      "average_order_amount": 1500.0
     }
   ],
   "catalog": [
     200,
     {
-      "instance_id": "catalog-1",
+      "instance_id": "catalog-2",
       "products": [
         {
           "id": 1,
@@ -63,7 +63,7 @@
   "create": [
     201,
     {
-      "userId": "b2102cda-184e-4cab-b564-ed85699126f5",
+      "userId": "f839795f-1635-4d96-9109-3c813156a1d1",
       "items": [
         {
           "productId": "1",
@@ -71,8 +71,8 @@
         }
       ],
       "totalAmount": 1500.0,
-      "orderId": "c71bb100-323a-4cb4-9bc4-f38f0bda9199",
-      "createdAt": "2026-11-26T11:28:40.027645+00:00",
+      "orderId": "0821955c-92d8-4210-a6a7-eb6237e462bf",
+      "createdAt": "2026-12-03T13:46:28.801765+00:00",
       "status": "CREATED",
       "version": 1
     }
@@ -80,7 +80,7 @@
   "confirmed": [
     200,
     {
-      "userId": "b2102cda-184e-4cab-b564-ed85699126f5",
+      "userId": "f839795f-1635-4d96-9109-3c813156a1d1",
       "items": [
         {
           "productId": "1",
@@ -88,8 +88,8 @@
         }
       ],
       "totalAmount": 1500.0,
-      "orderId": "c71bb100-323a-4cb4-9bc4-f38f0bda9199",
-      "createdAt": "2026-11-26T11:28:40.027645Z",
+      "orderId": "0821955c-92d8-4210-a6a7-eb6237e462bf",
+      "createdAt": "2026-12-03T13:46:28.801765Z",
       "status": "CONFIRMED",
       "version": 2,
       "paidAmount": 1500.0,
@@ -99,12 +99,12 @@
   "after": [
     200,
     {
-      "total_orders": 1,
-      "paid_amount": 1500.0,
+      "total_orders": 7043,
+      "paid_amount": 10564500.0,
       "status_counts": {
         "CREATED": 0,
-        "PAID": 1,
-        "CANCELLED": 0
+        "PAID": 7039,
+        "CANCELLED": 4
       },
       "average_order_amount": 1500.0
     }
@@ -112,7 +112,7 @@
   "notification": [
     {
       "event": "PaymentCompleted",
-      "orderId": "c71bb100-323a-4cb4-9bc4-f38f0bda9199",
+      "orderId": "0821955c-92d8-4210-a6a7-eb6237e462bf",
       "channel": "email"
     }
   ],

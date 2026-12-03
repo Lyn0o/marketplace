@@ -45,6 +45,7 @@ item=evidence['catalog'][1]['products'][0]
 payload=dict(userId=user['id'],items=[dict(productId=str(item['id']),quantity=1)],totalAmount=item['price'])
 status,order=call('/orders',payload,token)
 assert status==201,(status,order)
+assert order['status'] == 'CREATED' and order['version'] == 1
 evidence['create']=[status,order]
 oid=order['orderId']
 for _ in range(90):
@@ -57,8 +58,12 @@ for _ in range(90):
     time.sleep(1)
 else:
     raise RuntimeError((result,after,notes))
+assert result[0] == 200 and result[1]['version'] == 2
+assert result[1]['paidAmount'] == item['price']
+assert after[1]['total_orders'] >= evidence['before'][1]['total_orders'] + 1
 evidence.update(confirmed=result,after=after,notification=matched)
 evidence['missing']=call('/orders/'+str(uuid4()),token=token)
+assert evidence['missing'][0] == 404
 call('/orders/'+oid+'/cancel',dict(reason='Observability demo'),token)
 (out/'e2e.json').write_text(json.dumps(evidence,indent=2,ensure_ascii=False),encoding='utf8')
 print('E2E OK',oid)

@@ -108,3 +108,19 @@ def test_invalid_input_owner_and_projection_gap(system):
 def test_malformed_events(value):
     with pytest.raises(ValueError):
         decode_event(value)
+
+
+def test_automatic_payment_redelivery(system):
+    store, analytics, client = system
+    order_id = create(client, 1500)
+    message = {'orderId': order_id, 'amount': 1500}
+    store.confirm_payment(message)
+    store.confirm_payment(message)
+    history = store.history(order_id)
+    assert [event['eventType'] for event in history] == ['OrderCreated', 'OrderPaid']
+    for event in history:
+        store.project(event)
+        analytics.apply(event)
+    result = client.get('/' + order_id).json()
+    assert (result['status'], result['version'], result['paidAmount']) == ('CONFIRMED', 2, 1500)
+    assert analytics.summary()['paid_amount'] == 1500

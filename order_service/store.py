@@ -68,6 +68,15 @@ class EventStore:
             db.execute("INSERT INTO outbox(event_id) VALUES(?)", (event["eventId"],))
             return state
 
+    def confirm_payment(self, event):
+        """Apply a broker confirmation once, even when Kafka redelivers it."""
+        order_id = event['orderId']
+        state = self.replay(order_id)
+        if state is None or state['status'] != 'CREATED':
+            return
+        payment = {'paidAmount': event['amount'], 'paymentMethod': 'card', 'automatic': True}
+        self.append(order_id, 'OrderPaid', payment, state['version'])
+
     def get(self, oid):
         with self.connect() as db:
             row = db.execute("SELECT body FROM orders_view WHERE order_id=?", (oid,)).fetchone()

@@ -47,9 +47,6 @@ def router(store):
     def create_order(body: OrderCreate, user=Depends(current_user)):
         owner(user, {'userId': body.userId})
         oid = str(uuid.uuid4())
-        state = store.replay(oid)
-        if state is not None:
-            raise HTTPException(409, 'Order already exists')
         return save(oid, 'OrderCreated', body.model_dump(), 0)
 
     @routes.post('/{order_id}/pay')

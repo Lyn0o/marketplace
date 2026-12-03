@@ -25,7 +25,7 @@ async def publish_events():
                     if not kafka_sent:
                         await producer.send_and_wait(TOPIC, json.dumps(event).encode(), key=event['orderId'].encode())
                         store.mark(event['eventId'], 'kafka')
-                    # Lab 6 controls payment explicitly, without the lab 5 auto-payment saga.
+                    # Payment consumes Kafka. The legacy RabbitMQ destination is skipped.
                     store.mark(event['eventId'], 'rabbit')
                 await asyncio.sleep(0.25)
         except Exception:
@@ -35,16 +35,10 @@ async def publish_events():
             await producer.stop()
 
 
-def confirm(event):
-    state = store.replay(event['orderId'])
-    if state and state['status']=='CREATED':
-        store.append(event['orderId'],'OrderPaid',dict(paidAmount=event['amount'],paymentMethod='card',automatic=True),state['version'])
-
-
 @asynccontextmanager
 async def lifespan(app):
     store.rebuild()
-    tasks = [asyncio.create_task(payment_stream("order",confirm)), asyncio.create_task(publish_events()),
+    tasks = [asyncio.create_task(payment_stream("order", store.confirm_payment)), asyncio.create_task(publish_events()),
              asyncio.create_task(consume_events('orders-read-model-group', store.project))]
     try:
         yield

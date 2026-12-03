@@ -1,1 +1,9 @@
-{"peak": 48, "p95": [1055.2, 2133.7, 1950.7], "route": {"login": 2324.0, "orders": 1163.1}}
+{
+  "peak": 61,
+  "route_p95_ms": {
+    "register": 544.8,
+    "login": 2524.8,
+    "products": 190.5,
+    "orders": 1091.5
+  }
+}

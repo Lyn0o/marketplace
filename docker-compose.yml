@@ -17,6 +17,7 @@ services:
   consul:
     image: hashicorp/consul:1.20
     command: agent -server -ui -bootstrap-expect=1 -client 0.0.0.0
+    volumes: ["./observability/consul.json:/consul/config/marketplace.json:ro"]
     ports: ["127.0.0.1:18500:8500"]
   rabbitmq:
     restart: on-failure
@@ -100,6 +101,9 @@ services:
       postgres: {condition: service_healthy}
   catalog-1:
     <<: *app
+    networks:
+      default:
+        aliases: [catalog-replicas]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health')"]
       interval: 10s
@@ -112,6 +116,9 @@ services:
       INSTANCE_ID: catalog-1
   catalog-2:
     <<: *app
+    networks:
+      default:
+        aliases: [catalog-replicas]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health')"]
       interval: 10s

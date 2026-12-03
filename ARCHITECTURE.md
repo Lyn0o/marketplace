@@ -4,7 +4,15 @@
 flowchart LR
  Client --> NGINX --> Gateway
  Gateway --> Auth --> PostgreSQL
- Gateway --> Catalog
+ Gateway --> Catalog1[catalog-1]
+ Gateway --> Catalog2[catalog-2]
+ Catalog1 --> Products[(SQLite catalog.db)]
+ Catalog2 --> Products
+ Gateway --> GraphQL --> Order
+ Gateway --> Notification
+ Gateway --> Payment
+ Order --> Events[(SQLite orders.db)]
+ Analytics --> Stats[(SQLite analytics)]
  Gateway --> Order
  Gateway --> Analytics
  Gateway --> Redis
@@ -17,6 +25,9 @@ flowchart LR
  Services[Сервисы] -->|JSON| Promtail --> Loki
  Prometheus -->|GET /metrics| Services
  Services -->|OTLP| Jaeger
+ Payment -.-> RabbitMQ
+ Notification -.-> RabbitMQ
+ Consul -.->|health| Services
  Grafana --> Prometheus & Loki & Jaeger
 ```
 
@@ -37,5 +48,4 @@ flowchart LR
 |Loki / Promtail|Индексирование / сбор журналов|3100 / 9080|LogQL, Docker SD|
 |Jaeger|Приём OTLP, просмотр трейсов|4318 / 16686|OpenTelemetry, Jaeger|
 
-Внешний HTTP-порт NGINX — 18080. Порты приложений доступны внутри сети Compose. Gateway направляет запросы каталога на catalog-1. Kafka переносит контекст заказа в поле context.traceparent. Payment публикует подтверждение в payment-completed. Order записывает OrderPaid, а Analytics обновляет свою проекцию.
-
+Внешний HTTP-порт NGINX — 18080. Порты приложений доступны внутри сети Compose. Gateway обращается к общему сетевому имени catalog-replicas. Docker DNS возвращает адреса подключённых реплик. После остановки catalog-1 новые соединения направляются к catalog-2. Обе реплики видят одну SQLite на общем томе. Consul выполняет HTTP-проверки экземпляров. Kafka переносит контекст заказа в поле context.traceparent. Payment публикует подтверждение в payment-completed. Order записывает OrderPaid, а Analytics обновляет свою проекцию.

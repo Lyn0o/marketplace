@@ -1,0 +1,94 @@
+{
+  "services": [
+    {
+      "id": "auth",
+      "name": "auth",
+      "address": "auth",
+      "port": 8001,
+      "check": {
+        "http": "http://auth:8001/health",
+        "interval": "10s"
+      }
+    },
+    {
+      "id": "catalog-1",
+      "name": "catalog",
+      "address": "catalog-1",
+      "port": 8002,
+      "check": {
+        "http": "http://catalog-1:8002/health",
+        "interval": "10s"
+      }
+    },
+    {
+      "id": "catalog-2",
+      "name": "catalog",
+      "address": "catalog-2",
+      "port": 8002,
+      "check": {
+        "http": "http://catalog-2:8002/health",
+        "interval": "10s"
+      }
+    },
+    {
+      "id": "order",
+      "name": "order",
+      "address": "order",
+      "port": 8003,
+      "check": {
+        "http": "http://order:8003/health",
+        "interval": "10s"
+      }
+    },
+    {
+      "id": "payment",
+      "name": "payment",
+      "address": "payment",
+      "port": 8004,
+      "check": {
+        "http": "http://payment:8004/health",
+        "interval": "10s"
+      }
+    },
+    {
+      "id": "notification",
+      "name": "notification",
+      "address": "notification",
+      "port": 8006,
+      "check": {
+        "http": "http://notification:8006/health",
+        "interval": "10s"
+      }
+    },
+    {
+      "id": "analytics",
+      "name": "analytics",
+      "address": "analytics",
+      "port": 8007,
+      "check": {
+        "http": "http://analytics:8007/health",
+        "interval": "10s"
+      }
+    },
+    {
+      "id": "graphql",
+      "name": "graphql",
+      "address": "graphql",
+      "port": 8005,
+      "check": {
+        "http": "http://graphql:8005/health",
+        "interval": "10s"
+      }
+    },
+    {
+      "id": "gateway",
+      "name": "gateway",
+      "address": "gateway",
+      "port": 8000,
+      "check": {
+        "http": "http://gateway:8000/health",
+        "interval": "10s"
+      }
+    }
+  ]
+}

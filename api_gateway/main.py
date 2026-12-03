@@ -7,13 +7,14 @@ from redis.exceptions import RedisError
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import JSONResponse, Response
 from shared.security import decode_token
+from shared.telemetry import install, propagation
 
 LIMIT = int(os.getenv('RATE_LIMIT', '60'))
 WINDOW = int(os.getenv('RATE_WINDOW', '60'))
 LUA = '''local n = redis.call('INCR', KEYS[1])
 if n == 1 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end
 return {n, redis.call('TTL', KEYS[1])}'''
-ROUTES = {'auth': 'http://auth:8001', 'catalog': 'http://catalog-1:8002',
+ROUTES = {'auth': 'http://auth:8001', 'catalog': 'http://catalog-replicas:8002',
           'orders': 'http://order:8003', 'analytics': 'http://analytics:8007',
           'payments': 'http://payment:8004', 'notifications': 'http://notification:8006',
           'graphql': 'http://graphql:8005'}
@@ -62,7 +63,6 @@ async def proxy(service: str, path: str, request: Request):
         if privileged and user['role'] != 'admin':
             raise HTTPException(403, 'Admin role required')
     headers = {'authorization': token}
-    from shared.telemetry import propagation
     propagation.inject(headers)
     if 'content-type' in request.headers:
         headers['content-type'] = request.headers['content-type']
@@ -77,5 +77,4 @@ async def proxy(service: str, path: str, request: Request):
     safe_headers['X-RateLimit-Remaining'] = str(max(0, LIMIT - n))
     return Response(response.content, response.status_code, headers=safe_headers)
 
-from shared.telemetry import install
 install(app)
