@@ -17,7 +17,8 @@ return {n, redis.call('TTL', KEYS[1])}'''
 ROUTES = {'auth': 'http://auth:8001', 'catalog': 'http://catalog-replicas:8002',
           'orders': 'http://order:8003', 'analytics': 'http://analytics:8007',
           'payments': 'http://payment:8004', 'notifications': 'http://notification:8006',
-          'graphql': 'http://graphql:8005'}
+          'graphql': 'http://graphql:8005', 'subscriptions': 'http://subscription:8008',
+          'delivery': 'http://delivery:8009'}
 
 @asynccontextmanager
 async def lifespan(app):
@@ -42,6 +43,7 @@ async def proxy(service: str, path: str, request: Request):
     if service not in ROUTES:
         raise HTTPException(404, 'Unknown service')
     public = ((service == 'auth' and path in ('login', 'register') and request.method == 'POST')
+              or (service == 'catalog' and path == 'store' and request.method == 'GET')
               or (path in ('docs', 'openapi.json') and request.method == 'GET'))
     token = request.headers.get('authorization', '')
     # IP throttle runs before authentication, including malformed JWT and login attacks.
@@ -57,7 +59,8 @@ async def proxy(service: str, path: str, request: Request):
         if not token.startswith('Bearer '):
             raise HTTPException(401, 'Bearer token required', headers={'WWW-Authenticate': 'Bearer'})
         user = decode_token(token[7:])
-        privileged = (service in ('analytics', 'payments', 'notifications') or
+        privileged = (service in ('analytics', 'payments') or
+            (service == 'notifications' and (path != 'messages' or request.method != 'GET')) or
             (service == 'catalog' and request.method != 'GET') or
             (service == 'orders' and (path.startswith('admin/') or path.startswith('check-payment/'))))
         if privileged and user['role'] != 'admin':

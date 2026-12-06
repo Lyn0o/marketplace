@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "orderId": "95870428-15f0-5067-bed0-af5564102f02",
+  "notificationCount": 1,
+  "delivery": {
+    "order_id": "95870428-15f0-5067-bed0-af5564102f02",
+    "user_id": "98588d09-0760-46fd-b71b-415c2e8a780a",
+    "address": "Томск, контроль доставки, дом 5",
+    "status": "DELIVERED",
+    "created": 1796472026.0327537
+  }
+}

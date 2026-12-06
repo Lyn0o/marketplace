@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketplace · Стенд защиты</title><link rel="stylesheet" href="/architecture.css"><script defer src="/architecture.js"></script></head>
+<body><main>
+<header><span>АРХИТЕКТУРА ИНФОРМАЦИОННЫХ СИСТЕМ</span><h1>Marketplace</h1><p>Стенд защиты · Даньков В.Е. и Ашов Н.А.</p></header>
+<div id="status" role="status">Подключение к стенду…</div>
+<div class="grid">
+<section><h2>Покупка</h2>
+<p>Создайте тестового покупателя и выберите товар. После отправки заказа стенд опросит проекцию и покажет журнал событий.</p>
+<button data-action="buyer">Создать покупателя</button>
+<form id="checkout"><label>Товар<select id="products" required disabled><option value="">Загрузите каталог</option></select></label>
+<label>Количество<input id="quantity" type="number" value="1" min="1" max="25" required></label>
+<button id="buy" disabled>Оформить заказ</button></form>
+<p id="order">Заказ ещё не создан.</p>
+<button data-action="cancel" disabled>Отменить заказ</button>
+<ol id="events"></ol></section>
+<section><h2>Проверки архитектуры</h2>
+<p>Проверьте доступность компонентов, HTTP-ошибки и время ответа шлюза.</p>
+<div class="actions"><button data-action="health">Проверить сервисы</button><button data-action="denied">Проверить 401</button><button data-action="missing">Проверить 404</button></div>
+<form id="admin"><label>Пароль admin из .env<input id="password" type="password" autocomplete="current-password" required></label><button>Войти как admin</button></form>
+<div class="actions"><button data-action="stats" disabled>Аналитика и уведомления</button><button data-action="breaker" disabled>Показать Circuit Breaker</button></div>
+<p id="breaker">Проверка отправляет три сбойных gRPC-запроса и контрольный запрос.</p>
+<nav aria-label="Наблюдаемость">
+<a href="http://127.0.0.1:13000/d/technical" target="_blank" rel="noopener">Grafana</a>
+<a href="http://127.0.0.1:16686" target="_blank" rel="noopener">Jaeger</a>
+<a href="http://127.0.0.1:19090/targets" target="_blank" rel="noopener">Prometheus</a>
+<a href="http://127.0.0.1:13000/explore" target="_blank" rel="noopener">Loki</a>
+<a href="http://127.0.0.1:18500/ui/" target="_blank" rel="noopener">Consul</a>
+<a href="http://127.0.0.1:18081" target="_blank" rel="noopener">Kafka UI</a>
+</nav></section></div>
+<section><h2>Журнал HTTP-запросов</h2><p>Время измеряется браузером и включает локальный прокси. Последние ответы сверху.</p><div id="log"></div></section>
+</main></body></html>

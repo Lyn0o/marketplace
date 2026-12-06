@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-06T11:56:27.736670+07:00",
+  "http": {
+    "store": 200,
+    "auth": 200,
+    "catalog": 200,
+    "subscriptions": 200,
+    "orders": 200,
+    "payments": 200,
+    "delivery": 200,
+    "notifications": 200,
+    "analytics": 200
+  },
+  "prometheus_up": 11,
+  "prometheus_total": 11,
+  "all_healthy": true
+}

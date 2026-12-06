@@ -211,6 +211,30 @@ services:
     depends_on:
       redis: {condition: service_healthy}
       auth: {condition: service_healthy}
+  subscription:
+    <<: *app
+    command: uvicorn subscription_service.main:app --host 0.0.0.0 --port 8008
+    environment:
+      <<: *env
+      OTEL_SERVICE_NAME: subscription
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8008/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  delivery:
+    <<: *app
+    command: uvicorn delivery_service.main:app --host 0.0.0.0 --port 8009
+    environment:
+      <<: *env
+      OTEL_SERVICE_NAME: delivery
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8009/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
   nginx:
     image: nginx:1.27-alpine
     ports: ["127.0.0.1:18080:80"]

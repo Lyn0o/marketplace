@@ -16,7 +16,10 @@ async def lifespan(app):
     with sqlite3.connect(DB) as db:
         db.execute('PRAGMA journal_mode=WAL')
         db.execute('CREATE TABLE IF NOT EXISTS products(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, price REAL)')
-        db.executemany('INSERT OR IGNORE INTO products VALUES(?,?,?)', [(1, 'Gaming Laptop', 1500), (2, 'Mechanical Keyboard', 150)])
+        db.executemany('INSERT OR IGNORE INTO products VALUES(?,?,?)', [(1, 'Gaming Laptop', 1500), (2, 'Mechanical Keyboard', 150),
+            (101, 'Кофе Колумбия · 500 г', 1490), (102, 'Чайная коллекция · 4 сорта', 1190),
+            (103, 'Орехи и сухофрукты · 800 г', 1790), (104, 'Гранола и завтраки · набор', 1290),
+            (105, 'Уход за домом · эконабор', 1990), (106, 'Набор для питомца · лакомства', 1590)])
     yield
 
 app = FastAPI(title='Catalog RBAC', lifespan=lifespan, root_path='/catalog')
@@ -33,6 +36,13 @@ def health():
 def products():
     with sqlite3.connect(DB) as db:
         return {'instance_id': INSTANCE, 'products': [dict(zip(('id', 'name', 'price'), row)) for row in db.execute('SELECT * FROM products ORDER BY id')]}
+
+
+@app.get('/store')
+def store_catalog():
+    result = products()
+    result['products'] = [p for p in result['products'] if p['id'] >= 101]
+    return result
 
 @app.post('/products', status_code=201, dependencies=[Depends(admin)])
 def create(body: ProductCreate):

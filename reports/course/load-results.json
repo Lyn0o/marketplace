@@ -1,0 +1,131 @@
+{
+  "host": "Windows-11-10.0.26300-SP0",
+  "time": 1796471722.084799,
+  "workload": "Closed loop, one shared test user, 90% GET catalog/subscriptions/delivery and up to 20 POST subscriptions per profile; 50ms think time",
+  "thresholds": {
+    "http_p95_ms": 2000,
+    "error_rate": 0.01
+  },
+  "profiles": {
+    "load": {
+      "stages": [
+        [
+          5,
+          20
+        ]
+      ],
+      "requests": 1013,
+      "durationSeconds": 20.09,
+      "requestsPerSecond": 50.43,
+      "errors": 0,
+      "errorRate": 0.0,
+      "p50": 28.66,
+      "p95": 116.18,
+      "p99": 334.18,
+      "maxMs": 564.86,
+      "statusCounts": {
+        "200": 993,
+        "201": 20
+      },
+      "subscriptionsCreated": 20,
+      "cyclesCompleted": 20,
+      "cyclesCompensated": 0,
+      "pending": 0,
+      "thresholdsPassed": true
+    },
+    "stress": {
+      "stages": [
+        [
+          10,
+          10
+        ],
+        [
+          40,
+          10
+        ],
+        [
+          100,
+          10
+        ]
+      ],
+      "requests": 2512,
+      "durationSeconds": 31.59,
+      "requestsPerSecond": 79.53,
+      "errors": 0,
+      "errorRate": 0.0,
+      "p50": 307.65,
+      "p95": 2183.71,
+      "p99": 3996.61,
+      "maxMs": 7412.07,
+      "statusCounts": {
+        "200": 2492,
+        "201": 20
+      },
+      "subscriptionsCreated": 20,
+      "cyclesCompleted": 20,
+      "cyclesCompensated": 0,
+      "pending": 0,
+      "thresholdsPassed": false
+    },
+    "spike": {
+      "stages": [
+        [
+          2,
+          8
+        ],
+        [
+          120,
+          10
+        ],
+        [
+          2,
+          12
+        ]
+      ],
+      "requests": 1097,
+      "durationSeconds": 31.57,
+      "requestsPerSecond": 34.75,
+      "errors": 0,
+      "errorRate": 0.0,
+      "p50": 512.74,
+      "p95": 4954.79,
+      "p99": 7032.9,
+      "maxMs": 8585.92,
+      "statusCounts": {
+        "200": 1077,
+        "201": 20
+      },
+      "subscriptionsCreated": 20,
+      "cyclesCompleted": 20,
+      "cyclesCompensated": 0,
+      "pending": 0,
+      "thresholdsPassed": false
+    },
+    "soak": {
+      "stages": [
+        [
+          8,
+          45
+        ]
+      ],
+      "requests": 3540,
+      "durationSeconds": 45.07,
+      "requestsPerSecond": 78.55,
+      "errors": 0,
+      "errorRate": 0.0,
+      "p50": 33.46,
+      "p95": 87.85,
+      "p99": 454.15,
+      "maxMs": 1050.87,
+      "statusCounts": {
+        "200": 3520,
+        "201": 20
+      },
+      "subscriptionsCreated": 20,
+      "cyclesCompleted": 20,
+      "cyclesCompensated": 0,
+      "pending": 0,
+      "thresholdsPassed": true
+    }
+  }
+}

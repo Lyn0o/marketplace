@@ -1,0 +1,274 @@
+{
+  "status": "success",
+  "data": {
+    "activeTargets": [
+      {
+        "discoveredLabels": {
+          "__address__": "analytics:8007",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "job": "analytics"
+        },
+        "labels": {
+          "instance": "analytics:8007",
+          "job": "analytics"
+        },
+        "scrapePool": "analytics",
+        "scrapeUrl": "http://analytics:8007/metrics",
+        "globalUrl": "http://analytics:8007/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-05T11:58:33.601910709Z",
+        "lastScrapeDuration": 0.003728603,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "auth:8001",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "job": "auth"
+        },
+        "labels": {
+          "instance": "auth:8001",
+          "job": "auth"
+        },
+        "scrapePool": "auth",
+        "scrapeUrl": "http://auth:8001/metrics",
+        "globalUrl": "http://auth:8001/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-05T11:58:32.743283268Z",
+        "lastScrapeDuration": 0.006777433,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "catalog-1:8002",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "job": "catalog-1"
+        },
+        "labels": {
+          "instance": "catalog-1:8002",
+          "job": "catalog-1"
+        },
+        "scrapePool": "catalog-1",
+        "scrapeUrl": "http://catalog-1:8002/metrics",
+        "globalUrl": "http://catalog-1:8002/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-05T11:58:29.003123464Z",
+        "lastScrapeDuration": 0.004253989,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "catalog-2:8002",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "job": "catalog-2"
+        },
+        "labels": {
+          "instance": "catalog-2:8002",
+          "job": "catalog-2"
+        },
+        "scrapePool": "catalog-2",
+        "scrapeUrl": "http://catalog-2:8002/metrics",
+        "globalUrl": "http://catalog-2:8002/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-05T11:58:31.216955731Z",
+        "lastScrapeDuration": 0.003822713,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "delivery:8009",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "job": "delivery"
+        },
+        "labels": {
+          "instance": "delivery:8009",
+          "job": "delivery"
+        },
+        "scrapePool": "delivery",
+        "scrapeUrl": "http://delivery:8009/metrics",
+        "globalUrl": "http://delivery:8009/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-05T11:58:30.583335419Z",
+        "lastScrapeDuration": 0.003736204,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "gateway:8000",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "job": "gateway"
+        },
+        "labels": {
+          "instance": "gateway:8000",
+          "job": "gateway"
+        },
+        "scrapePool": "gateway",
+        "scrapeUrl": "http://gateway:8000/metrics",
+        "globalUrl": "http://gateway:8000/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-05T11:58:33.605195264Z",
+        "lastScrapeDuration": 0.0064682,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "graphql:8005",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "job": "graphql"
+        },
+        "labels": {
+          "instance": "graphql:8005",
+          "job": "graphql"
+        },
+        "scrapePool": "graphql",
+        "scrapeUrl": "http://graphql:8005/metrics",
+        "globalUrl": "http://graphql:8005/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-05T11:58:29.176231253Z",
+        "lastScrapeDuration": 0.004374402,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "notification:8006",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "job": "notification"
+        },
+        "labels": {
+          "instance": "notification:8006",
+          "job": "notification"
+        },
+        "scrapePool": "notification",
+        "scrapeUrl": "http://notification:8006/metrics",
+        "globalUrl": "http://notification:8006/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-05T11:58:30.85450834Z",
+        "lastScrapeDuration": 0.005186361,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "order:8003",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "job": "order"
+        },
+        "labels": {
+          "instance": "order:8003",
+          "job": "order"
+        },
+        "scrapePool": "order",
+        "scrapeUrl": "http://order:8003/metrics",
+        "globalUrl": "http://order:8003/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-05T11:58:33.152972367Z",
+        "lastScrapeDuration": 0.00712387,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "payment:8004",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "job": "payment"
+        },
+        "labels": {
+          "instance": "payment:8004",
+          "job": "payment"
+        },
+        "scrapePool": "payment",
+        "scrapeUrl": "http://payment:8004/metrics",
+        "globalUrl": "http://payment:8004/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-05T11:58:29.090336885Z",
+        "lastScrapeDuration": 0.005627246,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "subscription:8008",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "job": "subscription"
+        },
+        "labels": {
+          "instance": "subscription:8008",
+          "job": "subscription"
+        },
+        "scrapePool": "subscription",
+        "scrapeUrl": "http://subscription:8008/metrics",
+        "globalUrl": "http://subscription:8008/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-05T11:58:32.252180067Z",
+        "lastScrapeDuration": 0.003965828,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      }
+    ],
+    "droppedTargets": [],
+    "droppedTargetCounts": {
+      "analytics": 0,
+      "auth": 0,
+      "catalog-1": 0,
+      "catalog-2": 0,
+      "delivery": 0,
+      "gateway": 0,
+      "graphql": 0,
+      "notification": 0,
+      "order": 0,
+      "payment": 0,
+      "subscription": 0
+    }
+  }
+}

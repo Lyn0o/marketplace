@@ -1,0 +1,106 @@
+{
+  "checks": [
+    {
+      "name": "Authentication and validation",
+      "passed": true,
+      "result": [
+        401,
+        422
+      ]
+    },
+    {
+      "name": "Owner isolation and admin scenarios",
+      "passed": true,
+      "result": [
+        403,
+        403
+      ]
+    },
+    {
+      "name": "Subscription to delivery and RabbitMQ notification",
+      "passed": true,
+      "result": {
+        "subscriptionId": "cbc69ae3-b7ff-44f1-ab34-1ea34bf98f36",
+        "orderId": "bc05d9e7-2a21-505b-b15f-13fa0084b0ac",
+        "seconds": 2.635
+      }
+    },
+    {
+      "name": "Payment idempotency",
+      "passed": true,
+      "result": {
+        "orderId": "bc05d9e7-2a21-505b-b15f-13fa0084b0ac",
+        "status": "PAID",
+        "transactionId": "7735ebcb-82ff-4c23-a7a3-d081f908ea39"
+      }
+    },
+    {
+      "name": "Second recurring order",
+      "passed": true,
+      "result": {
+        "orderId": "e4d72de2-d25a-50f9-9086-9c3f138377ba",
+        "seconds": 2.667
+      }
+    },
+    {
+      "name": "Pause and Event Sourcing replay",
+      "passed": true,
+      "result": {
+        "events": 6,
+        "sameState": true
+      }
+    },
+    {
+      "name": "Saga compensation DECLINED",
+      "passed": true,
+      "result": {
+        "orderId": "6eb63ab4-15cc-557e-b133-f66d8a9e95bc",
+        "seconds": 2.121,
+        "status": "PAST_DUE"
+      }
+    },
+    {
+      "name": "Saga compensation REFUNDED",
+      "passed": true,
+      "result": {
+        "orderId": "dc3f6345-669e-5651-99df-58ef74fc70ac",
+        "seconds": 3.163,
+        "status": "PAST_DUE"
+      }
+    },
+    {
+      "name": "Circuit Breaker open and short circuit",
+      "passed": true,
+      "result": {
+        "state": "open",
+        "failures": 3,
+        "resetSeconds": 10
+      }
+    },
+    {
+      "name": "Circuit Breaker recovery",
+      "passed": true,
+      "result": "closed"
+    },
+    {
+      "name": "Provider failure retries and compensation",
+      "passed": true,
+      "result": {
+        "seconds": 30.443,
+        "cycle": {
+          "id": "22dbec6d-8bae-5137-8109-d97f57e2d4f0",
+          "cycle_number": 5,
+          "stage": "COMPENSATED",
+          "attempts": 0,
+          "error": "Server error '503 Service Unavailable' for url 'http://payment:8004/charges'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503"
+        }
+      }
+    },
+    {
+      "name": "Final cancellation",
+      "passed": true,
+      "result": 409
+    }
+  ],
+  "timestamp": 1796471661.6251633
+}

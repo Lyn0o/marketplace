@@ -86,7 +86,12 @@ async def lifespan(app):
     register_to_consul()
     await start_consumer_with_retry()
     worker = asyncio.create_task(payment_stream("notification",lambda event: notifications.append(dict(event=event['eventType'],orderId=event['orderId'],channel='email'))))
+    from notification_service.durable import worker as durable_worker
+    durable_task = asyncio.create_task(durable_worker(RABBIT_URL))
     yield
+    durable_task.cancel()
+    with suppress(asyncio.CancelledError):
+        await durable_task
     worker.cancel()
     with suppress(asyncio.CancelledError):
         await worker
@@ -95,6 +100,8 @@ async def lifespan(app):
     deregister_from_consul()
 
 app = FastAPI(title="Notification Service", lifespan=lifespan, root_path="/notifications")
+from notification_service.durable import router as durable_router
+app.include_router(durable_router)
 
 @app.get("/health")
 def health(): return {"status": "healthy", "instance": INSTANCE_ID}

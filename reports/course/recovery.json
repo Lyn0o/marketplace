@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "beforeRestart": [
+    {
+      "id": "755178ee-4037-573c-9991-c92fd5d90244",
+      "cycle_number": 1,
+      "stage": "ORDER_CREATED",
+      "attempts": 0,
+      "error": null
+    }
+  ],
+  "afterRestart": [
+    {
+      "id": "755178ee-4037-573c-9991-c92fd5d90244",
+      "cycle_number": 1,
+      "stage": "COMPLETED",
+      "attempts": 0,
+      "error": null
+    },
+    {
+      "id": "06264313-22c7-519e-9fdb-76d8b14692b6",
+      "cycle_number": 2,
+      "stage": "COMPLETED",
+      "attempts": 0,
+      "error": null
+    }
+  ],
+  "recoverySeconds": 7.438,
+  "scheduledCycleSeconds": 3.194,
+  "time": 1796471891.752901,
+  "fixture": "TestDueDateAdvanced event moves nextAt to now"
+}

@@ -19,6 +19,9 @@ async def payment_stream(service, handle):
             await consumer.start()
             async for record in consumer:
                 event = json.loads(record.value)
+                if service == 'payment' and event.get('payload', {}).get('subscriptionId'):
+                    await consumer.commit()
+                    continue
                 if service=='payment' and event['eventType']=='OrderCreated':
                     with tracer.start_as_current_span('process_payment',context=propagation.extract(event.get('context',{}))):
                         context = {}

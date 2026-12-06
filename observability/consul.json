@@ -89,6 +89,26 @@
         "http": "http://gateway:8000/health",
         "interval": "10s"
       }
+    },
+    {
+      "id": "subscription",
+      "name": "subscription",
+      "address": "subscription",
+      "port": 8008,
+      "check": {
+        "http": "http://subscription:8008/health",
+        "interval": "10s"
+      }
+    },
+    {
+      "id": "delivery",
+      "name": "delivery",
+      "address": "delivery",
+      "port": 8009,
+      "check": {
+        "http": "http://delivery:8009/health",
+        "interval": "10s"
+      }
     }
   ]
 }

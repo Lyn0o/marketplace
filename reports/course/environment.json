@@ -1,0 +1,8 @@
+{
+  "NCPU": 12,
+  "MemTotal": 16702521344,
+  "OperatingSystem": "Docker Desktop (containerized)",
+  "OSType": "linux",
+  "Architecture": "x86_64",
+  "ServerVersion": "29.8.1"
+}

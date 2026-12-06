@@ -45,6 +45,7 @@ def serve_grpc():
     server.add_insecure_port('[::]:50051')
     server.start()
     print("[gRPC] Server started on port 50051", flush=True)
+    return server
 
 async def ensure_connection():
     global rabbit_conn, rabbit_ch, rabbit_ex
@@ -125,10 +126,11 @@ async def start_consumer_with_retry(attempts: int = 15, delay: float = 2.0):
 
 @asynccontextmanager
 async def lifespan(app):
-    serve_grpc()
+    grpc_server = serve_grpc()
     await start_consumer_with_retry()
     worker = asyncio.create_task(payment_stream("payment",None))
     yield
+    grpc_server.stop(grace=2)
     worker.cancel()
     with suppress(asyncio.CancelledError):
         await worker
@@ -136,6 +138,8 @@ async def lifespan(app):
         await rabbit_conn.close()
 
 app = FastAPI(title="Payment Service", lifespan=lifespan, root_path="/payments")
+from payment_service.recurring import router as recurring_router
+app.include_router(recurring_router)
 
 @app.get("/health")
 def health(): return {"status": "healthy"}

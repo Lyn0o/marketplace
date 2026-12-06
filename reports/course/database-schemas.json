@@ -1,0 +1,68 @@
+{
+  "catalog": [
+    [
+      "products",
+      "CREATE TABLE products(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, price REAL)"
+    ]
+  ],
+  "subscriptions": [
+    [
+      "events",
+      "CREATE TABLE events(\n          seq INTEGER PRIMARY KEY AUTOINCREMENT, subscription_id TEXT NOT NULL,\n          version INTEGER NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL,\n          created REAL NOT NULL, UNIQUE(subscription_id,version))"
+    ],
+    [
+      "subscriptions",
+      "CREATE TABLE subscriptions(id TEXT PRIMARY KEY, body TEXT NOT NULL)"
+    ],
+    [
+      "cycles",
+      "CREATE TABLE cycles(\n          id TEXT PRIMARY KEY, subscription_id TEXT NOT NULL, cycle_number INTEGER NOT NULL,\n          stage TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, retry_at REAL NOT NULL DEFAULT 0,\n          error TEXT, body TEXT NOT NULL, UNIQUE(subscription_id,cycle_number))"
+    ]
+  ],
+  "orders": [
+    [
+      "events",
+      "CREATE TABLE events (\n                    seq INTEGER PRIMARY KEY AUTOINCREMENT, event_id TEXT UNIQUE NOT NULL,\n                    order_id TEXT NOT NULL, version INTEGER NOT NULL, body TEXT NOT NULL,\n                    UNIQUE(order_id, version))"
+    ],
+    [
+      "outbox",
+      "CREATE TABLE outbox (\n                    event_id TEXT PRIMARY KEY, kafka_sent INTEGER DEFAULT 0,\n                    rabbit_sent INTEGER DEFAULT 0)"
+    ],
+    [
+      "orders_view",
+      "CREATE TABLE orders_view (order_id TEXT PRIMARY KEY, body TEXT NOT NULL)"
+    ]
+  ],
+  "payments": [
+    [
+      "charges",
+      "CREATE TABLE charges(order_id TEXT PRIMARY KEY, amount REAL NOT NULL, status TEXT NOT NULL, transaction_id TEXT)"
+    ]
+  ],
+  "delivery": [
+    [
+      "deliveries",
+      "CREATE TABLE deliveries(order_id TEXT PRIMARY KEY, user_id TEXT NOT NULL, address TEXT NOT NULL, status TEXT NOT NULL, created REAL NOT NULL)"
+    ]
+  ],
+  "notifications": [
+    [
+      "messages",
+      "CREATE TABLE messages(id TEXT PRIMARY KEY, user_id TEXT NOT NULL, order_id TEXT NOT NULL, event TEXT NOT NULL, message TEXT NOT NULL, status TEXT NOT NULL, created REAL NOT NULL)"
+    ],
+    [
+      "inbox",
+      "CREATE TABLE inbox(message_id TEXT PRIMARY KEY, processed REAL NOT NULL)"
+    ]
+  ],
+  "analytics": [
+    [
+      "processed",
+      "CREATE TABLE processed(event_id TEXT PRIMARY KEY)"
+    ],
+    [
+      "analytics_orders",
+      "CREATE TABLE analytics_orders(\n                    order_id TEXT PRIMARY KEY, amount REAL NOT NULL,\n                    paid_amount REAL NOT NULL, status TEXT NOT NULL, version INTEGER NOT NULL)"
+    ]
+  ]
+}

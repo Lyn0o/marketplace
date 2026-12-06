@@ -1,51 +1,66 @@
-# Архитектура Marketplace
+# Marketplace «Ритм»: магазин товаров по подписке
+
+Магазин: http://127.0.0.1:8766. NGINX/API Gateway: http://127.0.0.1:18080. Запуск: `./start-store.ps1`. Порты сервисов ниже внутренние для Compose.
 
 ```mermaid
 flowchart LR
- Client --> NGINX --> Gateway
- Gateway --> Auth --> PostgreSQL
- Gateway --> Catalog1[catalog-1]
- Gateway --> Catalog2[catalog-2]
- Catalog1 --> Products[(SQLite catalog.db)]
- Catalog2 --> Products
+ Browser[Магазин HTML/CSS/JS] --> Proxy[Локальный proxy :8766] --> NGINX --> Gateway
+ Gateway --> Auth & Catalog & Subscription & Order & Payment & Delivery & Notification & Analytics
  Gateway --> GraphQL --> Order
- Gateway --> Notification
- Gateway --> Payment
- Order --> Events[(SQLite orders.db)]
- Analytics --> Stats[(SQLite analytics)]
- Gateway --> Order
- Gateway --> Analytics
  Gateway --> Redis
- Order -->|orders-events| Kafka
- Kafka --> Payment
- Payment -->|PaymentCompleted| Kafka
- Kafka --> Notification
- Kafka -->|подтверждение| Order
- Kafka --> Analytics
+ Auth --> PostgreSQL
+ Catalog --> Products[(catalog.db)]
+ Subscription --> Subscriptions[(subscriptions.db: events, projection, cycles)]
+ Subscription -->|REST: durable Saga| Order
+ Subscription -->|REST: charge / refund| Payment
+ Subscription -->|REST: booking| Delivery
+ Subscription -->|REST: message| Notification
+ Payment -->|gRPC + Circuit Breaker| Provider[Локальный провайдер оплаты]
+ Payment --> Charges[(payments.db)]
+ Delivery --> Deliveries[(deliveries.db)]
+ Delivery -->|DeliveryCompleted| Notification
+ Order --> Events[(orders.db: events, outbox, projection)]
+ Order -->|Outbox: orders-events| Kafka --> Analytics
+ Analytics --> Stats[(analytics.db)]
+ Notification --> Messages[(notifications.db: messages, inbox)]
+ Notification -->|Outbox / confirms| RabbitMQ
+ RabbitMQ -->|ACK после записи Inbox| Notification
  Services[Сервисы] -->|JSON| Promtail --> Loki
  Prometheus -->|GET /metrics| Services
  Services -->|OTLP| Jaeger
- Payment -.-> RabbitMQ
- Notification -.-> RabbitMQ
  Consul -.->|health| Services
  Grafana --> Prometheus & Loki & Jaeger
 ```
 
-|Сервис|Ответственность|Порт|Технологии|
+| Сервис | Ответственность | Порт | Хранилище |
 |---|---|---|---|
-|NGINX / Gateway|Вход, JWT, права и лимит по IP|18080 / 8000|NGINX, FastAPI, Redis|
-|Auth|Учётные записи, роли, JWT|8001|FastAPI, bcrypt, PostgreSQL|
-|Catalog × 2|Каталог товаров|8002|FastAPI, SQLite|
-|Order|Команды, журнал событий и проекция|8003|FastAPI, SQLite, Kafka|
-|Payment|Обработка заказа и публикация оплаты|8004|FastAPI, Kafka|
-|Notification|Уведомления об оплате|8006|FastAPI, Kafka|
-|Analytics|Агрегация заказов и оплат|8007|FastAPI, SQLite, Kafka|
-|GraphQL|Альтернативный интерфейс|8005|Strawberry|
-|Kafka / RabbitMQ|События / очереди прежней саги|9092 / 5672|Kafka, AMQP|
-|PostgreSQL / Redis|Пользователи / счётчики лимита|5432 / 6379|PostgreSQL, Redis|
-|Consul|Реестр сервисов|8500|Consul|
-|Prometheus / Grafana|Сбор метрик / дашборды|9090 / 3000|PromQL, Grafana|
-|Loki / Promtail|Индексирование / сбор журналов|3100 / 9080|LogQL, Docker SD|
-|Jaeger|Приём OTLP, просмотр трейсов|4318 / 16686|OpenTelemetry, Jaeger|
+| Auth | Регистрация, JWT, роли | 8001 | PostgreSQL: users, roles |
+| Catalog × 2 | Товары и цены | 8002 | SQLite: products |
+| Subscription | Event Sourcing подписки, расписание, координатор Saga | 8008 | SQLite: events, subscriptions, cycles |
+| Order | Заказ, CQRS, журнал событий, Outbox | 8003 | SQLite: events, outbox, orders_view |
+| Payment | Идемпотентное списание, возврат, Circuit Breaker | 8004, gRPC 50051 | SQLite: charges |
+| Delivery | Бронирование и завершение доставки | 8009 | SQLite: deliveries |
+| Notification | Доставка сообщений в кабинет через RabbitMQ | 8006 | SQLite: messages, inbox |
+| Analytics | Проекция статистики заказов | 8007 | SQLite: processed, analytics_orders |
 
-Внешний HTTP-порт NGINX — 18080. Порты приложений доступны внутри сети Compose. Gateway обращается к общему сетевому имени catalog-replicas. Docker DNS возвращает адреса подключённых реплик. После остановки catalog-1 новые соединения направляются к catalog-2. Обе реплики видят одну SQLite на общем томе. Consul выполняет HTTP-проверки экземпляров. Kafka переносит контекст заказа в поле context.traceparent. Payment публикует подтверждение в payment-completed. Order записывает OrderPaid, а Analytics обновляет свою проекцию.
+## Регулярный заказ и Saga
+
+Subscription вычисляет цену по Catalog и атомарно записывает SubscriptionCreated, CycleScheduled и цикл. Рабочий процесс каждые 0,5 секунды выбирает активные подписки с наступившим nextAt и обрабатывает открытые циклы. Номер периода и UUID подписки образуют детерминированный orderId. UNIQUE(subscription_id, cycle_number) исключает повтор одного периода.
+
+Успешная цепочка: NEW → ORDER_CREATED → CHARGED → ORDER_PAID → DELIVERY_BOOKED → COMPLETED. Для каждого шага состояние сохранено на диске. Повтор команды оплаты и доставки возвращает прежний результат. Следующий nextAt назначается после завершения цикла с интервалом 7, 14 или 30 дней. Пауза/отмена блокирует будущие периоды; уже начатая операция завершается.
+
+При отказе оплаты или доставки Saga переходит через COMPENSATING и CANCELLED в COMPENSATED: возврат проведённого платежа, отмена заказа, сообщение пользователю, состояние подписки PAST_DUE. Временная ошибка оплаты повторяется с задержкой; после четырёх попыток начинается компенсация. Ошибки самой компенсации остаются повторяемыми. После перезапуска рабочий процесс продолжает сохранённые циклы. Платёжный Circuit Breaker открывается после трёх ошибок gRPC и допускает пробу через 10 секунд.
+
+## Брокеры и наблюдаемость
+
+Kafka переносит события Order из Outbox в Analytics. Старый поток одиночных заказов с PaymentCompleted сохранён; заказы с subscriptionId исключены из автоматического списания этого потока, чтобы не дублировать работу Saga. RabbitMQ обслуживает постоянную очередь subscription.notifications. Notification сначала сохраняет сообщение в Outbox, затем публикует с confirms. Потребитель в одной транзакции фиксирует Inbox и SENT и только после этого подтверждает сообщение брокеру.
+
+Контекст трассировки сохраняется в цикле и передаётся по REST. Grafana: :13000, Prometheus: :19090, Jaeger: :16686, Consul: :18500, Kafka UI: :18081, RabbitMQ: :18672. orderId связывает цикл, заказ, платёж, доставку и уведомление. Analytics.paid_amount — накопленная сумма оплат; возвраты проверяются по реестру Payment.
+
+## Границы стенда и проверка
+
+Оплата — локальный gRPC-провайдер, доставка завершается администратором, сообщения доставляются в кабинет. Внешний эквайринг, перевозчик и email не подключены. SQLite-файлы сервисов находятся на одном томе app-data. Планировщик Subscription запускается в одном экземпляре; несколько реплик потребуют lease/координации. Catalog использует две реплики и общую SQLite.
+
+Протоколы находятся в reports/course. Функциональные, браузерные и восстановительные проверки прошли. В измеренном нагрузочном прогоне 8162 HTTP-запроса, 80 завершённых циклов, 0 HTTP-ошибок. При этом стрессовый и пиковый профили **не прошли** критерий p95 < 2000 мс: 2183,71 и 4954,79 мс. Это измерения локального стенда с ограничением числа записывающих операций; они не устанавливают промышленную пропускную способность.
+
+Команды воспроизведения и сценарий защиты: [demo/README.md](demo/README.md). Контракты: `/auth/docs`, `/catalog/docs`, `/subscriptions/docs`, `/orders/docs`, `/payments/docs`, `/delivery/docs`, `/notifications/docs`, `/analytics/docs` через порт 18080.
